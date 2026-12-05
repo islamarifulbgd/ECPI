@@ -1,0 +1,34 @@
+# ecpi.toml — ECPI Core Microkernel Configuration
+
+[project]
+name = "ecpi"
+version = "0.1.0-alpha"
+authors = ["ECPI Core Contributors"]
+edition = "2024"
+
+[kernel]
+state_machine = "tokio-rusqlite"
+db_path = ".ecpi/state.db"
+max_token_budget = 500000
+max_cost_usd = 2.50
+stall_detection_threshold = 3
+reserve_context_percent = 20
+
+[sandbox]
+provider = "gvisor"
+ephemeral = true
+timeout_seconds = 300
+allow_network = false
+
+[shield]
+scan_prompts = true
+scan_mcp_configs = true
+redact_secrets = true
+enforce_acls = true
+protected_paths = [".env", ".git", "credentials.json", "keys/"]
+
+[models]
+default_provider = "anthropic"
+primary_model = "claude-3-7-sonnet"
+fallback_model = "gpt-4o"
+subagent_model = "claude-3-5-haiku"

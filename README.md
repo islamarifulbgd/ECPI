@@ -1,4 +1,4 @@
-# ECPI — Execution-Controlled Progressive Intelligence
+# ECPI — Everything Community Partners International 
 
 > **Deterministic Microkernel. Progressive Skills. Universal Agentic Operating System.**
 

@@ -1,0 +1,25 @@
+[workspace]
+members = [
+    "crates/ecpi-cli",
+    "crates/ecpi-kernel",
+    "crates/ecpi-shield",
+    "crates/ecpi-memory",
+    "crates/ecpi-adapters",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0-alpha"
+edition = "2021"
+authors = ["ECPI Core Contributors"]
+license = "MIT"
+
+[workspace.dependencies]
+tokio = { version = "1.38", features = ["full"] }
+tokio-rusqlite = "0.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+tracing = "0.1"
+anyhow = "1.0"
+thiserror = "1.0"
